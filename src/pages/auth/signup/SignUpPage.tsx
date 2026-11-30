@@ -1,4 +1,3 @@
-import styled from "styled-components";
 import InputGroup from "../../../components/common/input/InputGroup.tsx";
 import { useForm } from "react-hook-form";
 import { type CreateUserInputType, createUserSchema } from "../../../schemas/auth/signUpSchema.ts";
@@ -6,49 +5,16 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import SelectGroup, { type OptionType } from "../../../components/common/select/SelectGroup.tsx";
 import { GenderType } from "../../../types/user.type.ts";
 import Button from "../../../components/common/button/Button.tsx";
-import * as axios from "axios";
 import { useNavigate } from "react-router";
-
-const AuthContainer = styled.div`
-    display: flex;
-    justify-content: center;
-    align-items: center;
-`;
-
-const AuthFormCard = styled.form`
-    width: 100%;
-    max-width: 480px;
-    background-color: ${props => props.theme.color.background.paper};
-    border-radius: 16px;
-    border: 1px solid ${props => props.theme.color.divider};
-    padding: 40px 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-`;
-
-const AuthTitle = styled.h1`
-    font-size: 28px;
-    font-weight: 800;
-    color: ${props => props.theme.color.primary};
-    text-align: center;
-    margin-bottom: -15px;
-`;
-
-const AuthSubTitle = styled.h6`
-    font-size: 15px;
-    color: ${props => props.theme.color.text.disabled};
-    text-align: center;
-    margin-bottom: 32px;
-`;
-
-const AuthRootErrorMessage = styled.p`
-    font-size: 14px;
-    text-align: center;
-    color: ${props => props.theme.color.error};
-    font-weight: 500;
-    margin-bottom: 50px;
-`;
+import axiosInstance from "../../../api/axiosInstance.ts";
+import * as axios from "axios";
+import {
+    AuthContainer,
+    AuthFormCard,
+    AuthRootErrorMessage,
+    AuthSubTitle,
+    AuthTitle,
+} from "../../../styles/AuthStyles.tsx";
 
 function SignUpPage() {
     const navigate = useNavigate();
@@ -80,26 +46,32 @@ function SignUpPage() {
             // eslint-disable-next-line @typescript-eslint/no-unused-vars
             const { confirmPassword, ...submitData } = input;
 
-            // 사용자가 적은 내용을 함께 fetch를 통해 보내줘야 함 => 사용자가 적은 내용은 HTTP 메세지 중 body
-            // fetch(주소, 옵션) => 주소는 필수값, 옵션은 선택값
-            // 옵션 자리에는 객체 { method, headers, body }
-            const response = await fetch("http://localhost:8000/user/create", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                },
-                body: JSON.stringify(submitData), // 객체를 그대로 body에 담아서 보낼 수 없고, JSON.stringify()를 통해 JSON 형식의 string으로 변환
-            });
+            // fetch()로 통신하면, 백엔드가 전달해주는 response가 존재하기만 하면 성공으로 판단하지만,
+            // axios로 통신을 하면, 백엔드가 2xx대 성공 코드를 전달해주어야만 성공으로 판단함
+            // 이외의 실패는 catch로 처리해줘야 함
+            await axiosInstance.post("/user/create", submitData);
 
-            // 백엔드에서 보내준 응답(string)을 JSON으로 파싱함
-            const result = await response.json();
+            // 성공을 했을 때 백엔드가 전달해준 내용은 response.data에 객체 상태로 존재함
+            // (axios는 파싱(가공)을 자동으로 해줌)
 
-            //
-            //
-            // alert("회원가입이 완료되었습니다. 로그인을 진행해주세요.");
-            // navigate("/auth/signin");
+            alert("회원가입이 완료되었습니다. 로그인을 진행해주세요.");
+            navigate("/auth/signin");
         } catch (error) {
-            setError("root", { message: "회원가입이 실패했습니다. 다시 시도해주세요." });
+            // 기본 에러메세지를 미리 마련
+            let errorMessage = "회원가입 중 오류가 발생했습니다.";
+
+            // 지금 catch 된 error가 axios의 에러인지 판별
+            if (axios.isAxiosError(error)) {
+                // axios에서 발생된 에러라면, 백엔드에서 제공한 내용이 error.response.data.message 에 존재
+                // 백엔드에서 전달해준 내용을 errorMessage에 저장
+                errorMessage = error.response?.data?.message || errorMessage;
+            } else if (error instanceof Error) {
+                // axios에서 발생된 에러가 아닌, 자바스크립트 표준 에러라면
+                // error.message에 담긴 에러 내용을 errorMessage에 저장
+                errorMessage = error.message;
+            }
+
+            setError("root", { message: errorMessage });
         }
     };
 
