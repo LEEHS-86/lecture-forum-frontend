@@ -1,5 +1,5 @@
 import { ErrorMessage, Group, Label } from "../group/Group.tsx";
-import Select from "../Select.tsx";
+import Select from "./Select.tsx";
 import type { UseFormRegisterReturn } from "react-hook-form";
 import type { SelectHTMLAttributes } from "react";
 
