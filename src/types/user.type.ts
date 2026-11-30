@@ -1,3 +1,17 @@
+export type User = {
+    id: number;
+    createdAt: Date;
+    updatedAt: Date;
+    username: string;
+    nickname: string;
+    email: string;
+    phoneNumber: string;
+    gender: GenderType;
+    role: RoleType;
+}
+
+
+
 // Enum 타입
 // type ThemeType = "light" | "dark"; <- 유니온 타입을 사용하는 것과 결과론적으로는 2개의 값만 저장할 수 있다는 점에서 같음
 // 내부적으로 유니온 타입은 string 타입이 허용되어져 있는 상태이고
