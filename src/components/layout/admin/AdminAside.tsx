@@ -1,4 +1,4 @@
-import { FiGrid, FiHome, FiMessageSquare, FiUser } from "react-icons/fi";
+import { FiGrid, FiMessageSquare,  } from "react-icons/fi";
 import styled from "styled-components";
 import { Link } from "react-router";
 
