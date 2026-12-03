@@ -1,8 +1,7 @@
 import { ErrorMessage, Group, Label } from "../group/Group.tsx";
-
+import Select from "./Select.tsx";
 import type { UseFormRegisterReturn } from "react-hook-form";
 import type { SelectHTMLAttributes } from "react";
-import Select from "./Select.tsx";
 
 export type OptionType = {
     text: string;
@@ -28,8 +27,6 @@ function SelectGroup({ label, errorMessage, id, registerObj, options, ...x }: Pr
                         {option.text}
                     </option>
                 ))}
-                <option value={"USER"}>회원</option>
-                <option value={"ADMIN"}>관리자</option>
             </Select>
             {errorMessage && <ErrorMessage>{errorMessage}</ErrorMessage>}
         </Group>

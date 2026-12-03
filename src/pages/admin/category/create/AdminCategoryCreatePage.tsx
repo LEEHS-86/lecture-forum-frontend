@@ -17,6 +17,9 @@ import {
 } from "../../../../schemas/admin/category/adminCreateCategorySchema.ts";
 import axiosInstance from "../../../../api/axiosInstance.ts";
 import { useAuthStore } from "../../../../stores/authStore.ts";
+import SelectGroup, { type OptionType } from "../../../../components/common/select/SelectGroup.tsx";
+import { CategoryState } from "../../../../types/category.type.ts";
+import * as axios from "axios";
 
 function AdminCategoryCreatePage() {
     const navigate = useNavigate();
@@ -30,6 +33,7 @@ function AdminCategoryCreatePage() {
     const {
         register,
         handleSubmit,
+        setError,
         formState: { errors, isSubmitting },
     } = useForm<AdminCreateCategoryInputType>({
         resolver: zodResolver(adminCreateCategorySchema),
@@ -41,9 +45,18 @@ function AdminCategoryCreatePage() {
             await axiosInstance.post("/admin/category", input);
             navigate("/admin/category");
         } catch (error) {
-            console.log(error);
+            if (axios.isAxiosError(error) && error.response?.status === 409) {
+                setError("name", { message: "이미 존재하는 카테고리 이름입니다" });
+            } else {
+                alert("카테고리 생성 중 오류가 발생했습니다.");
+            }
         }
     };
+
+    const options: OptionType[] = [
+        { value: CategoryState.ACTIVE, text: "활성화" },
+        { value: CategoryState.INACTIVE, text: "비활성화 " },
+    ];
 
     return (
         <AdminContainer>
@@ -59,6 +72,13 @@ function AdminCategoryCreatePage() {
                         placeholder={"추가할 카테고리명을 입력하세요 (최대 50자)"}
                         registerObj={register("name")}
                         errorMessage={errors.name?.message}
+                    />
+                    <SelectGroup
+                        id={"status"}
+                        label={"카테고리 상태"}
+                        registerObj={register("status")}
+                        errorMessage={errors.status?.message}
+                        options={options}
                     />
                     <AdminButtonGroup $align={"center"}>
                         <Button
