@@ -1,6 +1,6 @@
 import { createBrowserRouter, redirect } from "react-router";
 import MainLayout from "../layouts/MainLayout.tsx";
-import HomePage from "../pages/auth/HomePage.tsx";
+import HomePage from "../pages/HomePage.tsx";
 import SignInPage from "../pages/auth/signin/SignInPage.tsx";
 import SignUpPage from "../pages/auth/signup/SignUpPage.tsx";
 import AdminLayout from "../layouts/AdminLayout.tsx";
@@ -8,6 +8,8 @@ import { useAuthStore } from "../stores/authStore.ts";
 import { RoleType } from "../types/user.type.ts";
 import AdminCategoryListPage from "../pages/admin/category/AdminCategoryListPage.tsx";
 import AdminCategoryCreatePage from "../pages/admin/category/create/AdminCategoryCreatePage.tsx";
+import AdminCategoryEditPage from "../pages/admin/category/edit/AdminCategoryEditPage.tsx";
+import AdminUserListPage from "../pages/admin/user/AdminUserListPage.tsx";
 
 // express(백엔드)에서 처럼, 검증 절차를 통해 사용자의 진입을 막을 필요가 있음
 // react-router 패키지에서는 "로더(loader)" 라는 기능을 제공함
@@ -74,7 +76,12 @@ const router = createBrowserRouter([
                 children: [
                     { index: true, element: <AdminCategoryListPage /> },
                     { path: "create", element: <AdminCategoryCreatePage /> },
+                    { path: "edit/:id", element: <AdminCategoryEditPage /> },
                 ],
+            },
+            {
+                path: "user",
+                children: [{ index: true, element: <AdminUserListPage /> }],
             },
         ],
     },
