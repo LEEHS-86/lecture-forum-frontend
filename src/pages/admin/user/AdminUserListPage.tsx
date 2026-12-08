@@ -53,9 +53,17 @@ function AdminUserListPage() {
                 setLoading(false);
             }
         };
+        // 사용자의 스크롤을 이동시키는 명령 => 브라우저에게 명령을 내리는건 window에 들어있음
+        window.scrollTo({ top: 0, behavior: "smooth" });
 
         loadList().then(() => {});
     }, [page]);
+
+    // 페이지 번호(매개변수)를 통해 page 라는 쿼리스트링 값을 변화시키는 핸들러
+    const handlePageChange = (page: number) => {
+        searchParams.set("page", page.toString()); // React가 관리 중인 searchParams라는 state의 값을 업데이트
+        setSearchParams(searchParams); // 실제 주소를 그 state의 값으로 업데이트;
+    }
 
     return (
         <AdminContainer>
@@ -72,44 +80,44 @@ function AdminUserListPage() {
                 ) : (
                     <AdminTable>
                         <thead>
-                            <AdminTh $width={"5%"}>ID</AdminTh>
-                            <AdminTh $width={"15%"}>아이디</AdminTh>
-                            <AdminTh $width={"15%"}>닉네임</AdminTh>
-                            <AdminTh $width={"20%"}>이메일</AdminTh>
-                            <AdminTh $width={"10%"}>권한</AdminTh>
-                            <AdminTh $width={"10%"}>상태</AdminTh>
-                            <AdminTh $width={"15%"}>가입일</AdminTh>
-                            <AdminTh $width={"10%"}>관리</AdminTh>
+                        <AdminTh $width={"5%"}>ID</AdminTh>
+                        <AdminTh $width={"15%"}>아이디</AdminTh>
+                        <AdminTh $width={"15%"}>닉네임</AdminTh>
+                        <AdminTh $width={"20%"}>이메일</AdminTh>
+                        <AdminTh $width={"10%"}>권한</AdminTh>
+                        <AdminTh $width={"10%"}>상태</AdminTh>
+                        <AdminTh $width={"15%"}>가입일</AdminTh>
+                        <AdminTh $width={"10%"}>관리</AdminTh>
                         </thead>
                         <tbody>
-                            {list.length === 0 && (
-                                <tr>
-                                    <AdminTd colSpan={8}>등록된 유저가 없습니다.</AdminTd>
-                                </tr>
-                            )}
-                            {list.map(item => (
-                                <tr key={item.id}>
-                                    <AdminTd>{item.id}</AdminTd>
-                                    <AdminTd>{item.username}</AdminTd>
-                                    <AdminTd>{item.nickname}</AdminTd>
-                                    <AdminTd>{item.email}</AdminTd>
-                                    <AdminTd>
-                                        <Badge
-                                            color={
-                                                item.role === RoleType.ADMIN ? "error" : "primary"
-                                            }>
-                                            {item.role === RoleType.ADMIN ? "관리자" : "일반"}
-                                        </Badge>
-                                    </AdminTd>
-                                    <AdminTd>
-                                        <Badge color={item.deletedAt ? "default" : "success"}>
-                                            {item.deletedAt ? "탈퇴" : "정상"}
-                                        </Badge>
-                                    </AdminTd>
-                                    <AdminTd>{new Date(item.createdAt).toLocaleString()}</AdminTd>
-                                    <AdminTd>기능</AdminTd>
-                                </tr>
-                            ))}
+                        {list.length === 0 && (
+                            <tr>
+                                <AdminTd colSpan={8}>등록된 유저가 없습니다.</AdminTd>
+                            </tr>
+                        )}
+                        {list.map(item => (
+                            <tr key={item.id}>
+                                <AdminTd>{item.id}</AdminTd>
+                                <AdminTd>{item.username}</AdminTd>
+                                <AdminTd>{item.nickname}</AdminTd>
+                                <AdminTd>{item.email}</AdminTd>
+                                <AdminTd>
+                                    <Badge
+                                        color={
+                                            item.role === RoleType.ADMIN ? "error" : "primary"
+                                        }>
+                                        {item.role === RoleType.ADMIN ? "관리자" : "일반"}
+                                    </Badge>
+                                </AdminTd>
+                                <AdminTd>
+                                    <Badge color={item.deletedAt ? "default" : "success"}>
+                                        {item.deletedAt ? "탈퇴" : "정상"}
+                                    </Badge>
+                                </AdminTd>
+                                <AdminTd>{new Date(item.createdAt).toLocaleString()}</AdminTd>
+                                <AdminTd>기능</AdminTd>
+                            </tr>
+                        ))}
                         </tbody>
                     </AdminTable>
                 )}
@@ -118,7 +126,7 @@ function AdminUserListPage() {
                 currentPage={page}
                 totalPage={totalPage}
                 maxVisiblePages={11}
-                onPageChange={() => {}}
+                onPageChange={handlePageChange}
             />
         </AdminContainer>
     );
