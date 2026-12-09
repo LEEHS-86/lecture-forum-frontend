@@ -59,8 +59,9 @@ function AdminUserListPage() {
         // 사용자의 스크롤을 이동시키는 명령 => 브라우저에게 명령을 내리는건 window에 들어있음
         window.scrollTo({ top: 0, behavior: "smooth" });
 
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         loadList().then(() => {});
-    }, [page, loadList]);
+    }, [page]);
 
     // 페이지 번호(매개변수)를 통해 page 라는 쿼리스트링 값을 변화시키는 핸들러
     const handlePageChange = (page: number) => {
