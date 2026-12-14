@@ -1,6 +1,6 @@
 import { Link, useParams } from "react-router";
-import Button from "../components/common/button/Button.tsx";
-import { PostContainer, PostPageHeader, PostTitle } from "../styles/PostStyles.tsx";
+import Button from "../../components/common/button/Button.tsx";
+import { PostContainer, PostPageHeader, PostTitle } from "../../styles/PostStyles.tsx";
 
 function PostListPage() {
     // /category/:id
