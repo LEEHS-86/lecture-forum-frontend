@@ -31,13 +31,13 @@ export const PostInfo = styled.div`
     align-items: center;
     font-size: 14px;
     color: ${props => props.theme.color.text.disabled};
-    
+
     .left-info {
         display: flex;
         gap: 16px;
         align-items: center;
     }
-    
+
     .right-info {
         display: flex;
         gap: 16px;
@@ -49,7 +49,7 @@ export const DetailContent = styled.div`
     font-size: 16px;
     line-height: 1.6;
     min-height: 100px;
-    white-space: pre-wrap;  // 줄바꿈 문자 \ n 을 실제 줄바꿈으로 화면에 처리
+    white-space: pre-wrap; // 줄바꿈 문자 \ n 을 실제 줄바꿈으로 화면에 처리
 `;
 
 export const DetailWrapper = styled.div`
@@ -149,10 +149,67 @@ export const BoardTd = styled.td<{ $align?: "left" | "center" | "right" }>`
     padding: 16px;
     font-size: 15px;
     text-align: ${props => props.$align || "center"};
-    
-    &.title-cell {            // 이 td 태그이면서, (and) title-cell라는 클래스가 적용되어져 있으면
-       text-align: left; 
+
+    &.title-cell {
+        // 이 td 태그이면서, (and) title-cell라는 클래스가 적용되어져 있으면
+        text-align: left;
     }
-    
-    &:hover {}   //이 td 태그이면서, (and) 마우스 오버 중이면 이 CSS를 적용한다
+
+    &:hover {
+    } //이 td 태그이면서, (and) 마우스 오버 중이면 이 CSS를 적용한다
+`;
+
+export const BattleGround = styled.div`
+    margin-top: 60px;
+    padding: 32px;
+    background-color: ${props => props.theme.color.background.default};
+    border-radius: 12px;
+    border: 1px solid ${props => props.theme.color.divider};
+`;
+
+export const BattleTitle = styled.div`
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 32px;
+`;
+
+export const VoteSection = styled.div`
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    position: relative;
+`;
+
+export const VoteCard = styled.button<{ $color: string }>`
+    flex: 1;
+    width: 100%;
+    padding: 40px 20px;
+    background-color: ${props => props.theme.color.background.paper};
+    border: 2px solid transparent;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    color: ${props => props.theme.color.text.default};
+
+    svg {
+        color: ${props => props.$color};
+    }
+
+    h3 {
+        font-size: 20px;
+        font-weight: 700;
+    }
+
+    p {
+        font-size: 14px;
+        color: ${props => props.theme.color.text.disabled};
+    }
 `;
