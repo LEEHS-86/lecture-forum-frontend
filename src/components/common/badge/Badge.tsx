@@ -6,15 +6,15 @@ type BadgeColor = "primary" | "secondary" | "error" | "success" | "warning" | "i
 type Props = {
     color?: BadgeColor;
     children: ReactNode;
-}
+};
 
 function Badge({ color, children }: Props) {
-    return <StyledBadge $color={color}>{children}</StyledBadge>
+    return <StyledBadge $color={color}>{children}</StyledBadge>;
 }
 
 export default Badge;
 
-const StyledBadge = styled.span<{ $color?: BadgeColor}>`
+const StyledBadge = styled.span<{ $color?: BadgeColor }>`
     display: inline-flex;
     justify-content: center;
     align-items: center;
@@ -23,44 +23,44 @@ const StyledBadge = styled.span<{ $color?: BadgeColor}>`
     font-size: 12px;
     font-weight: 600;
     line-height: 1;
-    
+
     ${props => {
-    switch (props.$color) {
-        case "primary":
-            return css`
+        switch (props.$color) {
+            case "primary":
+                return css`
                     background-color: ${props.theme.color.primary}20;
                     color: ${props.theme.color.primary};
                 `;
-        case "secondary":
-            return css`
+            case "secondary":
+                return css`
                     background-color: ${props.theme.color.secondary}20;
                     color: ${props.theme.color.secondary};
                 `;
-        case "success":
-            return css`
+            case "success":
+                return css`
                     background-color: ${props.theme.color.success}20;
                     color: ${props.theme.color.success};
                 `;
-        case "warning":
-            return css`
+            case "warning":
+                return css`
                     background-color: ${props.theme.color.warning}20;
                     color: ${props.theme.color.warning};
                 `;
-        case "info":
-            return css`
+            case "info":
+                return css`
                     background-color: ${props.theme.color.info}20;
                     color: ${props.theme.color.info};
                 `;
-        case "error":
-            return css`
+            case "error":
+                return css`
                     background-color: ${props.theme.color.error}20;
                     color: ${props.theme.color.error};
                 `;
-        default:
-            return css`
+            default:
+                return css`
                     background-color: ${props.theme.color.divider}20;
                     color: ${props.theme.color.text.disabled};
                 `;
-    }
-}}
-`
+        }
+    }}
+`;

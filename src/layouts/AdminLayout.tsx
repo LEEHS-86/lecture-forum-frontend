@@ -8,8 +8,6 @@ const AdminContainer = styled.div`
     background-color: ${props => props.theme.color.background.default};
 `;
 
-
-
 const AdminMain = styled.main`
     flex: 1;
     padding: 32px;
@@ -21,8 +19,6 @@ const AdminContentInner = styled.div`
     margin: 0 auto;
     width: 100%;
 `;
-
-
 
 function AdminLayout() {
     return (

@@ -103,66 +103,66 @@ function AdminUserListPage() {
                 ) : (
                     <AdminTable>
                         <thead>
-                        <AdminTh $width={"5%"}>ID</AdminTh>
-                        <AdminTh $width={"15%"}>아이디</AdminTh>
-                        <AdminTh $width={"15%"}>닉네임</AdminTh>
-                        <AdminTh $width={"20%"}>이메일</AdminTh>
-                        <AdminTh $width={"10%"}>권한</AdminTh>
-                        <AdminTh $width={"10%"}>상태</AdminTh>
-                        <AdminTh $width={"15%"}>가입일</AdminTh>
-                        <AdminTh $width={"10%"}>관리</AdminTh>
+                            <AdminTh $width={"5%"}>ID</AdminTh>
+                            <AdminTh $width={"15%"}>아이디</AdminTh>
+                            <AdminTh $width={"15%"}>닉네임</AdminTh>
+                            <AdminTh $width={"20%"}>이메일</AdminTh>
+                            <AdminTh $width={"10%"}>권한</AdminTh>
+                            <AdminTh $width={"10%"}>상태</AdminTh>
+                            <AdminTh $width={"15%"}>가입일</AdminTh>
+                            <AdminTh $width={"10%"}>관리</AdminTh>
                         </thead>
                         <tbody>
-                        {list.length === 0 && (
-                            <tr>
-                                <AdminTd colSpan={8}>등록된 유저가 없습니다.</AdminTd>
-                            </tr>
-                        )}
-                        {list.map(item => (
-                            <tr key={item.id}>
-                                <AdminTd>{item.id}</AdminTd>
-                                <AdminTd>{item.username}</AdminTd>
-                                <AdminTd>{item.nickname}</AdminTd>
-                                <AdminTd>{item.email}</AdminTd>
-                                <AdminTd>
-                                    <Badge
-                                        color={
-                                            item.role === RoleType.ADMIN ? "error" : "primary"
-                                        }>
-                                        {item.role === RoleType.ADMIN ? "관리자" : "일반"}
-                                    </Badge>
-                                </AdminTd>
-                                <AdminTd>
-                                    <Badge color={item.deletedAt ? "default" : "success"}>
-                                        {item.deletedAt ? "탈퇴" : "정상"}
-                                    </Badge>
-                                </AdminTd>
-                                <AdminTd>
-                                    {new Date(item.createdAt).toLocaleDateString()}
-                                </AdminTd>
-                                <AdminTd>
-                                    <AdminButtonGroup $align={"center"}>
-                                        <Button
-                                            color={"primary"}
-                                            variant={"icon"}
-                                            as={Link}
-                                            to={`/admin/user/${item.id}`}>
-                                            <FiEdit size={18} />
-                                        </Button>
-                                        {!item.deletedAt && (
+                            {list.length === 0 && (
+                                <tr>
+                                    <AdminTd colSpan={8}>등록된 유저가 없습니다.</AdminTd>
+                                </tr>
+                            )}
+                            {list.map(item => (
+                                <tr key={item.id}>
+                                    <AdminTd>{item.id}</AdminTd>
+                                    <AdminTd>{item.username}</AdminTd>
+                                    <AdminTd>{item.nickname}</AdminTd>
+                                    <AdminTd>{item.email}</AdminTd>
+                                    <AdminTd>
+                                        <Badge
+                                            color={
+                                                item.role === RoleType.ADMIN ? "error" : "primary"
+                                            }>
+                                            {item.role === RoleType.ADMIN ? "관리자" : "일반"}
+                                        </Badge>
+                                    </AdminTd>
+                                    <AdminTd>
+                                        <Badge color={item.deletedAt ? "default" : "success"}>
+                                            {item.deletedAt ? "탈퇴" : "정상"}
+                                        </Badge>
+                                    </AdminTd>
+                                    <AdminTd>
+                                        {new Date(item.createdAt).toLocaleDateString()}
+                                    </AdminTd>
+                                    <AdminTd>
+                                        <AdminButtonGroup $align={"center"}>
                                             <Button
-                                                color={"error"}
+                                                color={"primary"}
                                                 variant={"icon"}
-                                                onClick={() => {
-                                                    handleDelete(item.id);
-                                                }}>
-                                                <FiTrash size={18} />
+                                                as={Link}
+                                                to={`/admin/user/${item.id}`}>
+                                                <FiEdit size={18} />
                                             </Button>
-                                        )}
-                                    </AdminButtonGroup>
-                                </AdminTd>
-                            </tr>
-                        ))}
+                                            {!item.deletedAt && (
+                                                <Button
+                                                    color={"error"}
+                                                    variant={"icon"}
+                                                    onClick={() => {
+                                                        handleDelete(item.id);
+                                                    }}>
+                                                    <FiTrash size={18} />
+                                                </Button>
+                                            )}
+                                        </AdminButtonGroup>
+                                    </AdminTd>
+                                </tr>
+                            ))}
                         </tbody>
                     </AdminTable>
                 )}
