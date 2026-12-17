@@ -13,14 +13,20 @@ export const ReplyTitle = styled.h3`
     font-size: 20px;
     font-weight: 700;
     margin-bottom: 24px;
-    
+
     svg {
         color: ${props => props.theme.color.secondary};
     }
-    
+
     .count {
         color: ${props => props.theme.color.primary};
         font-size: 18px;
         margin-left: 4px;
     }
+`;
+
+export const StyledReplyForm = styled.form`
+    display: flex;
+    gap: 12px;
+    margin-bottom: 40px;
 `;
