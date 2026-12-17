@@ -3,6 +3,7 @@ import type { Reply } from "../../types/reply.type.ts";
 import replyApi from "../../api/user/replyApi.ts";
 import { ReplyContainer, ReplyTitle } from "../../styles/ReplyStyles.tsx";
 import { LuMessageSquare } from "react-icons/lu";
+import ReplyForm from "./reply/ReplyForm.tsx";
 
 type Props = {
     postId: number;
@@ -22,18 +23,18 @@ function PostReply({ postId }: Props) {
     const [list, setList] = useState<Reply[]>([]);
     const [total, setTotal] = useState(0);
 
-    useEffect(() => {
-        const loadReplyList = async () => {
-            try {
-                const result = await replyApi.fetchReplyList(postId, page, SIZE);
-                setList(result.list);
-                setTotal(result.total);
-                setPage(result.page);
-            } catch (error) {
-                console.log(error);
-            }
-        };
+    const loadReplyList = async () => {
+        try {
+            const result = await replyApi.fetchReplyList(postId, page, SIZE);
+            setList(result.list);
+            setTotal(result.total);
+            setPage(result.page);
+        } catch (error) {
+            console.log(error);
+        }
+    };
 
+    useEffect(() => {
         loadReplyList().then(() => {});
     }, []);
 
@@ -43,6 +44,8 @@ function PostReply({ postId }: Props) {
                 <LuMessageSquare size={20} />
                 댓글 <span className={"count"}>{total}</span>
             </ReplyTitle>
+
+            <ReplyForm postId={postId} loadReplyList={loadReplyList} />
         </ReplyContainer>
     );
 }
