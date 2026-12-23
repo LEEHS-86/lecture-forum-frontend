@@ -1,112 +1,110 @@
-import { useNavigate, useParams } from "react-router";
+import { Link, useSearchParams } from "react-router";
 import { useEffect, useState } from "react";
-import type { Inquiry } from "../../../../types/inquiry.type.ts";
-import inquiryApi from "../../../../api/user/inquiryApi.ts";
+import type { Inquiry } from "../../../types/inquiry.type.ts";
+import inquiryApi from "../../../api/user/inquiryApi.ts";
 import {
-    DetailContent,
-    DetailHeader,
-    DetailWrapper,
+    BoardTable,
+    BoardTd,
+    BoardTh,
+    BoardWrapper,
     PostContainer,
-    PostInfo,
+    PostPageHeader,
     PostTitle,
-} from "../../../../styles/PostStyles.tsx";
-import { AdminButtonGroup } from "../../../../styles/AdminStyles.tsx";
-import Button from "../../../../components/common/button/Button.tsx";
-import { AnswerBox, AnswerHeader } from "../../../../styles/InquiryStyles.tsx";
+} from "../../../styles/PostStyles.tsx";
+import Button from "../../../components/common/button/Button.tsx";
+import Pagination from "../../../components/common/pagination/Pagination.tsx";
 
-function InquiryDetailPage() {
-    const { id } = useParams<{ id: string }>();
-    const navigate = useNavigate();
+function InquiryListPage() {
+    const [searchParams, setSearchParams] = useSearchParams();
+    const page = Number(searchParams.get("page")) || 1;
+    const SIZE = 20;
 
-    const [inquiry, setInquiry] = useState<Inquiry | null>(null);
-
-    const loadInquiry = async () => {
-        const parseId = Number(id);
-        if (isNaN(parseId)) return;
-
-        try {
-            const result = await inquiryApi.getInquiry(parseId);
-            setInquiry(result);
-        } catch (error) {
-            console.log(error);
-            alert("1:1 문의글을 불러오는데 실패했습니다.");
-        }
-    };
+    const [list, setList] = useState<Inquiry[]>([]);
+    const [total, setTotal] = useState(0);
 
     useEffect(() => {
-        loadInquiry().then(() => {});
-    }, [id]);
+        const loadList = async () => {
+            try {
+                const result = await inquiryApi.getInquiryList(page, SIZE);
+                setList(result.list);
+                setTotal(result.total);
+            } catch (error) {
+                console.log(error);
+                alert("1:1문의 불러오는 중 오류가 발생되었습니다.");
+            }
+        };
 
-    const onDelete = async () => {
-        if (!confirm("이 문의글을 정말로 지우시겠습니까?")) return;
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        loadList().then(() => {});
+    }, [page]);
 
-        try {
-            await inquiryApi.deleteInquiry(Number(id));
-            navigate(`/mypage/inquiry`);
-        } catch (error) {
-            console.log(error);
-            alert("문의글 삭제가 실패되었습니다.");
-        }
+    const onPageChange = (page: number) => {
+        searchParams.set("page", page.toString());
+        setSearchParams(searchParams);
     };
-
-    if (!inquiry) return null;
 
     return (
         <PostContainer>
-            <DetailWrapper>
-                <DetailHeader>
-                    <PostTitle>{inquiry.title}</PostTitle>
-                    <PostInfo>
-                        <div className={"left-info"}>
-                            <span>
-                                {new Date(inquiry.createdAt).toLocaleString("ko-KR", {
-                                    year: "numeric",
-                                    month: "2-digit",
-                                    day: "2-digit",
-                                    hour: "2-digit",
-                                    minute: "2-digit",
-                                })}
-                            </span>
-                        </div>
-                    </PostInfo>
-                </DetailHeader>
-                <DetailContent>{inquiry.content}</DetailContent>
+            <PostPageHeader>
+                <PostTitle>
+                    1:1 문의 <small>총 {total}개의 글</small>
+                </PostTitle>
+                <Button
+                    color={"primary"}
+                    variant={"contained"}
+                    as={Link}
+                    to={`/mypage/inquiry/create`}>
+                    글쓰기
+                </Button>
+            </PostPageHeader>
 
-                {inquiry.answer && (
-                    <AnswerBox>
-                        <AnswerHeader>
-                            <span className={"admin-label"}>관리자 답변</span>
-                            <span className={"answer-date"}>
-                                {inquiry.answeredAt &&
-                                    new Date(inquiry.answeredAt).toLocaleString()}
-                            </span>
-                        </AnswerHeader>
-                        <DetailContent className={"answer-content"}>{inquiry.answer}</DetailContent>
-                    </AnswerBox>
-                )}
+            <BoardWrapper>
+                <BoardTable>
+                    <thead>
+                        <tr>
+                            <BoardTh $width={"10%"}>번호</BoardTh>
+                            <BoardTh>제목</BoardTh>
+                            <BoardTh $width={"20%"}>작성일</BoardTh>
+                            <BoardTh $width={"15%"}>답변유무</BoardTh>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {list.length === 0 && (
+                            <tr>
+                                <BoardTd colSpan={4}>아직 작성된 게시글이 없습니다.</BoardTd>
+                            </tr>
+                        )}
+                        {list.map(item => (
+                            <tr key={item.id}>
+                                <BoardTd>{item.id}</BoardTd>
+                                <BoardTd className={"title-cell"}>
+                                    <Link to={`/mypage/inquiry/${item.id}`}>{item.title}</Link>
+                                </BoardTd>
+                                <BoardTd>
+                                    {/*
+                                         Date 클래스의 메서드 중 toLocaleString()
+                                         .toLocaleString(해당 지역, 옵션 객체)
+                                     */}
+                                    {new Date(item.createdAt).toLocaleString("ko-KR", {
+                                        year: "numeric",
+                                        month: "2-digit",
+                                        day: "2-digit",
+                                    })}
+                                </BoardTd>
+                                <BoardTd>{item.answer && "답변완료"}</BoardTd>
+                            </tr>
+                        ))}
+                    </tbody>
+                </BoardTable>
+            </BoardWrapper>
 
-                <AdminButtonGroup $align={"right"}>
-                    <Button
-                        color={"secondary"}
-                        variant={"contained"}
-                        onClick={() => navigate(`/mypage/inquiry`)}>
-                        목록으로
-                    </Button>
-                    {!inquiry.answer && (
-                        <Button
-                            color={"warning"}
-                            variant={"contained"}
-                            onClick={() => navigate(`/mypage/inquiry/${id}/update`)}>
-                            수정
-                        </Button>
-                    )}
-                    <Button color={"error"} variant={"contained"} onClick={onDelete}>
-                        삭제
-                    </Button>
-                </AdminButtonGroup>
-            </DetailWrapper>
+            <Pagination
+                currentPage={page}
+                totalPage={Math.ceil(total / SIZE)}
+                onPageChange={onPageChange}
+            />
         </PostContainer>
     );
 }
 
-export default InquiryDetailPage;
+export default InquiryListPage;
